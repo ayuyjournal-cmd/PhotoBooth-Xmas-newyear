@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Merry Christmas &amp; Happy New Year</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #f7f4eb;
+      --green-dark: #14452f;
+      --navy-dark: #132743;
+      --border-soft: #d6d1c4;
+      --gold: #d4ae5a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 14px;
+      background-color: var(--bg-cream);
+      color: #1f2937;
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      border: 1.5px solid var(--gold);
+    }
+
+    h1 {
+      font-size: 22px;
+      color: var(--green-dark);
+      margin: 0 0 6px 0;
+    }
+
+    p.subtitle {
+      font-size: 13px;
+      color: #4b5563;
+      margin: 0 0 12px 0;
+      line-height: 1.4;
+    }
+
+    .warning-banner {
+      display: none;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .section-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #6b7280;
+      margin: 12px 0 6px 0;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    button, .file-label {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--green-dark);
+      background: #ffffff;
+      color: var(--green-dark);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    button.active-green { background: var(--green-dark); color: #ffffff; }
+    button.active-navy { background: var(--navy-dark); border-color: var(--navy-dark); color: #ffffff; }
+    button.active-filter { background: #b91c1c; border-color: #b91c1c; color: #ffffff; }
+    button.primary-action { background: var(--green-dark); color: #ffffff; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .camera-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #14221b;
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 10px 0;
+      border: 2px solid var(--gold);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+
+    video, #frozenPreview {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 0.2s ease;
+    }
+
+    video.mirror, #frozenPreview.mirror { transform: scaleX(-1); }
+
+    #frozenPreview {
+      position: absolute;
+      inset: 0;
+      display: none;
+      z-index: 2;
+    }
+
+    .filter-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: background 0.2s ease;
+      z-index: 1;
+    }
+
+    #cameraStatusText {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      color: #e5e7eb;
+      font-size: 12.5px;
+      line-height: 1.45;
+      z-index: 0;
+    }
+
+    #countdownOverlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.28);
+      color: #ffffff;
+      font-size: 84px;
+      font-weight: 700;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
+      z-index: 4;
+    }
+
+    #flashEffect {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+      transition: opacity 0.22s ease;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .slot-card {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #efece4;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--border-soft);
+    }
+
+    .slot-card.target { border-color: #b91c1c; }
+
+    .slot-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slot-placeholder {
+      font-size: 11.5px;
+      color: #6b7280;
+      font-weight: 600;
+      text-align: center;
+      padding: 6px;
+    }
+
+    .retake-btn {
+      position: absolute;
+      bottom: 7px;
+      right: 7px;
+      padding: 4px 10px;
+      font-size: 10.5px;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+
+    .result-section {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #stripCanvas {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 8px;
+      box-shadow: 0 14px 35px rgba(0,0,0,0.25);
+    }
+
+    #downloadBtn {
+      margin-top: 14px;
+      width: 100%;
+      justify-content: center;
+      padding: 13px;
+      font-size: 14px;
+      background: #b91c1c;
+      border-color: #b91c1c;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Merry Christmas &amp; Happy New Year</h1>
+  <p class="subtitle">Hitung mundur 3-2-1 per slot. Filter bisa beda tiap foto, dan ulang 1 foto tidak menghapus foto lainnya.</p>
+
+  <div id="browserWarning" class="warning-banner"></div>
+
+  <div class="section-label">1. Tema Bingkai</div>
+  <div class="btn-row">
+    <button id="btnThemeGreen" class="active-green" onclick="setTheme('green')">🎄 Bingkai Hijau</button>
+    <button id="btnThemeNavy" onclick="setTheme('navy')">🌌 Bingkai Biru Navy</button>
+  </div>
+
+  <div class="section-label">2. Filter Foto (Mix Per Slot)</div>
+  <div class="btn-row" id="filterButtons">
+    <button class="active-filter" onclick="setFilter('normal', this)">Normal</button>
+    <button onclick="setFilter('polaroid', this)">Polaroid</button>
+    <button onclick="setFilter('warm', this)">Warm IG</button>
+    <button onclick="setFilter('digicam', this)">Digicam Blue</button>
+    <button onclick="setFilter('bw', this)">Hitam Putih</button>
+  </div>
+
+  <div class="section-label">3. Kamera &amp; Aksi</div>
+  <div class="btn-row">
+    <button onclick="startCamera()">📷 Buka Kamera</button>
+    <button onclick="switchCamera()">🔄 Depan/Belakang</button>
+    <button id="mainCaptureBtn" class="primary-action" onclick="handleMainAction()">⏱️ Mulai 3-2-1</button>
+    <label class="file-label">
+      📁 Upload 1–4 Foto
+      <input type="file" id="uploadInput" accept="image/*" multiple hidden onchange="handleUpload(event)">
+    </label>
+    <button onclick="resetAll()">↺ Reset</button>
+  </div>
+
+  <div class="camera-wrapper">
+    <div id="cameraStatusText">Klik <b>📷 Buka Kamera</b> untuk mulai atau gunakan <b>Upload 1–4 Foto</b>.</div>
+    <video id="video" class="mirror" autoplay playsinline muted></video>
+    <div id="filterOverlay" class="filter-overlay"></div>
+    <img id="frozenPreview" class="mirror" alt="Hasil Jepretan">
+    <div id="countdownOverlay">3</div>
+    <div id="flashEffect"></div>
+  </div>
+
+  <div class="slots-grid" id="slotsGrid"></div>
+
+  <div class="result-section">
+    <canvas id="stripCanvas"></canvas>
+    <button id="downloadBtn" onclick="downloadStrip()" disabled>⬇️ Simpan / Download Photo Strip (HD)</button>
+  </div>
+</div>
+
+<canvas id="snapCanvas" hidden></canvas>
+
+<script>
+  const video = document.getElementById('video');
+  const filterOverlay = document.getElementById('filterOverlay');
+  const frozenPreview = document.getElementById('frozenPreview');
+  const countdownOverlay = document.getElementById('countdownOverlay');
+  const flashEffect = document.getElementById('flashEffect');
+  const mainCaptureBtn = document.getElementById('mainCaptureBtn');
+  const stripCanvas = document.getElementById('stripCanvas');
+  const slotsGrid = document.getElementById('slotsGrid');
+  const statusText = document.getElementById('cameraStatusText');
+  const downloadBtn = document.getElementById('downloadBtn');
+  const snapCanvas = document.getElementById('snapCanvas');
+  const browserWarning = document.getElementById('browserWarning');
+
+  let currentStream = null;
+  let facingMode = 'user';
+  let currentTheme = 'green';
+  let currentFilter = 'normal';
+  let targetSlot = 0;
+  let isCountingDown = false;
+  let photos = [null, null, null, null];
+  let slotFilters = ['normal', 'normal', 'normal', 'normal'];
+
+  const STICKER_FILES = {
+    fireworks: 'sticker1172573767422280384.png',
+    giftPurple: 'sticker4522785700793903951_2.png',
+    giftGray: 'sticker1902128032591943357_2.png',
+    giftGreen: 'sticker382284271688834092_2.png',
+    giftPink: 'sticker6075862498238678952.png'
+  };
+
+  const FILTERS = {
+    normal:   { label: 'Normal', css: 'none', overlay: 'transparent', vignette: false },
+    polaroid: { label: 'Polaroid', css: 'contrast(1.08) brightness(1.05) saturate(0.85) sepia(0.22)', overlay: 'rgba(255, 240, 210, 0.16)', vignette: true },
+    warm:     { label: 'Warm IG', css: 'contrast(1.12) brightness(1.06) saturate(1.25) sepia(0.18) hue-rotate(-8deg)', overlay: 'rgba(255, 160, 80, 0.14)', vignette: false },
+    digicam:  { label: 'Digicam Blue', css: 'contrast(1.22) brightness(1.05) saturate(1.1) hue-rotate(8deg)', overlay: 'rgba(30, 100, 255, 0.14)', vignette: true },
+    bw:       { label: 'B&W', css: 'grayscale(1) contrast(1.45) brightness(1.02)', overlay: 'transparent', vignette: true }
+  };
+
+  function checkContextBanner() {
+    const ua = navigator.userAgent || '';
+    const isWebView = /(FBAN|FBAV|Instagram|Line|TikTok|wv)/i.test(ua);
+    if (!window.isSecureContext) {
+      browserWarning.style.display = 'block';
+      browserWarning.innerHTML = '⚠️ Halaman belum memakai <b>HTTPS</b>. Kamera browser bisa diblokir.';
+    } else if (isWebView) {
+      browserWarning.style.display = 'block';
+      browserWarning.innerHTML = '⚠️ Jika kamera tidak muncul, ketuk titik tiga (⋮) lalu pilih <b>Buka di Chrome / Browser</b>.';
+    }
+  }
+
+  function applyFilterUI(name) {
+    currentFilter = name;
+    const cfg = FILTERS[name] || FILTERS.normal;
+    video.style.filter = cfg.css;
+    filterOverlay.style.background = cfg.overlay;
+    document.querySelectorAll('#filterButtons button').forEach(btn => {
+      const match = btn.getAttribute('onclick')?.includes(`'${name}'`);
+      btn.classList.toggle('active-filter', Boolean(match));
+    });
+  }
+
+  function setFilter(name, btn) {
+    slotFilters[targetSlot] = name;
+    applyFilterUI(name);
+    if (photos[targetSlot]) renderSlotsUI();
+  }
+
+  function setTheme(theme) {
+    currentTheme = theme;
+    document.getElementById('btnThemeGreen').classList.toggle('active-green', theme === 'green');
+    document.getElementById('btnThemeNavy').classList.toggle('active-navy', theme === 'navy');
+    if (photos.every(Boolean)) buildStripHD();
+  }
+
+  function renderSlotsUI() {
+    slotsGrid.innerHTML = '';
+    for (let i = 0; i < 4; i++) {
+      const card = document.createElement('div');
+      card.className = 'slot-card' + (i === targetSlot ? ' target' : '');
+
+      if (photos[i]) {
+        const img = document.createElement('img');
+        img.src = photos[i];
+        card.appendChild(img);
+      } else {
+        const span = document.createElement('span');
+        span.className = 'slot-placeholder';
+        span.textContent = `Slot #${i + 1} (${FILTERS[slotFilters[i]].label})`;
+        card.appendChild(span);
+      }
+
+      const btn = document.createElement('button');
+      btn.className = 'retake-btn';
+      btn.textContent = photos[i] ? `Ulang #${i + 1}` : `Pilih #${i + 1}`;
+      btn.onclick = () => {
+        targetSlot = i;
+        frozenPreview.style.display = 'none';
+        applyFilterUI(slotFilters[i]);
+        renderSlotsUI();
+        updateCaptureButtonLabel();
+      };
+      card.appendChild(btn);
+      slotsGrid.appendChild(card);
+    }
+  }
+
+  function updateCaptureButtonLabel() {
+    const filled = photos.filter(Boolean).length;
+    mainCaptureBtn.textContent = filled === 4
+      ? `Ulang Slot #${targetSlot + 1} (3-2-1)`
+      : `Mulai Slot #${targetSlot + 1} (3-2-1)`;
+  }
+
+  function stopStreamOnly() {
+    if (currentStream) {
+      currentStream.getTracks().forEach(t => t.stop());
+      currentStream = null;
+    }
+  }
+
+  async function startCamera() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      statusText.style.display = 'flex';
+      statusText.textContent = 'Browser tidak mendukung kamera. Gunakan Upload 1–4 Foto.';
+      return;
+    }
+
+    stopStreamOnly();
+    statusText.style.display = 'flex';
+    statusText.textContent = 'Menghubungkan ke kamera...';
+
+    const attempts = [
+      { audio: false, video: { facingMode: { ideal: facingMode }, width: { ideal: 640 }, height: { ideal: 480 } } },
+      { audio: false, video: { facingMode } },
+      { audio: false, video: true }
+    ];
+
+    for (const constraints of attempts) {
+      try {
+        currentStream = await navigator.mediaDevices.getUserMedia(constraints);
+        video.srcObject = currentStream;
+        video.classList.toggle('mirror', facingMode === 'user');
+        frozenPreview.classList.toggle('mirror', facingMode === 'user');
+        frozenPreview.style.display = 'none';
+        await video.play();
+        statusText.style.display = 'none';
+        return;
+      } catch (_) {
+        stopStreamOnly();
+      }
+    }
+
+    statusText.style.display = 'flex';
+    statusText.innerHTML = 'Kamera belum tampil. Pastikan <b>HTTPS</b> &amp; izin kamera Chrome aktif, atau gunakan <b>Upload 1–4 Foto</b>.';
+  }
+
+  async function switchCamera() {
+    facingMode = facingMode === 'user' ? 'environment' : 'user';
+    await startCamera();
+  }
+
+  function renderFilteredCanvas(source, filterName, mirror) {
+    const w = 1280;
+    const h = 960;
+    snapCanvas.width = w;
+    snapCanvas.height = h;
+    const ctx = snapCanvas.getContext('2d');
+    const cfg = FILTERS[filterName] || FILTERS.normal;
+
+    ctx.save();
+    if (mirror) {
+      ctx.translate(w, 0);
+      ctx.scale(-1, 1);
+    }
+    ctx.filter = cfg.css;
+    ctx.drawImage(source, 0, 0, w, h);
+    ctx.restore();
+
+    if (cfg.overlay !== 'transparent') {
+      ctx.fillStyle = cfg.overlay;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    if (cfg.vignette) {
+      const g = ctx.createRadialGradient(w / 2, h / 2, w * 0.28, w / 2, h / 2, w * 0.75);
+      g.addColorStop(0, 'rgba(0,0,0,0)');
+      g.addColorStop(1, 'rgba(0,0,0,0.42)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    if (filterName === 'digicam') {
+      const now = new Date();
+      const stamp = `'${String(now.getFullYear()).slice(-2)} ${String(now.getMonth() + 1).padStart(2, '0')} ${String(now.getDate()).padStart(2, '0')}`;
+      ctx.font = 'bold 42px monospace';
+      ctx.fillStyle = '#ff8c00';
+      ctx.fillText(stamp, w - 290, h - 44);
+    }
+
+    return snapCanvas.toDataURL('image/png');
+  }
+
+  async function handleMainAction() {
+    if (isCountingDown) return;
+    if (!currentStream || video.readyState < 2) {
+      await startCamera();
+      if (!currentStream) return;
+    }
+
+    isCountingDown = true;
+    mainCaptureBtn.disabled = true;
+    frozenPreview.style.display = 'none';
+    let count = 3;
+    countdownOverlay.style.display = 'flex';
+    countdownOverlay.textContent = count;
+
+    const timer = setInterval(() => {
+      count -= 1;
+      if (count > 0) {
+        countdownOverlay.textContent = count;
+      } else {
+        clearInterval(timer);
+        countdownOverlay.style.display = 'none';
+        flashEffect.style.opacity = '0.9';
+        setTimeout(() => { flashEffect.style.opacity = '0'; }, 180);
+
+        const chosenFilter = slotFilters[targetSlot] || currentFilter;
+        const dataUrl = renderFilteredCanvas(video, chosenFilter, facingMode === 'user');
+        photos[targetSlot] = dataUrl;
+
+        frozenPreview.src = dataUrl;
+        frozenPreview.style.display = 'block';
+
+        const nextEmpty = photos.indexOf(null);
+        if (nextEmpty !== -1) targetSlot = nextEmpty;
+
+        applyFilterUI(slotFilters[targetSlot]);
+        renderSlotsUI();
+        updateCaptureButtonLabel();
+        if (photos.every(Boolean)) buildStripHD();
+
+        isCountingDown = false;
+        mainCaptureBtn.disabled = false;
+      }
+    }, 750);
+  }
+
+  function handleUpload(event) {
+    const files = Array.from(event.target.files || []).slice(0, 4);
+    if (!files.length) return;
+    let cursor = targetSlot;
+    let done = 0;
+
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const slot = photos[cursor] === null ? cursor : photos.findIndex(p => p === null);
+          const idx = slot !== -1 ? slot : cursor;
+          photos[idx] = renderFilteredCanvas(img, slotFilters[idx] || 'normal', false);
+          cursor = (cursor + 1) % 4;
+          done += 1;
+          if (done === files.length) {
+            const nextEmpty = photos.indexOf(null);
+            if (nextEmpty !== -1) targetSlot = nextEmpty;
+            renderSlotsUI();
+            updateCaptureButtonLabel();
+            if (photos.every(Boolean)) buildStripHD();
+          }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+    event.target.value = '';
+  }
+
+  function loadStickerNoBlack(src, stripBlack) {
+    return new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => {
+        if (!stripBlack) return resolve(img);
+        const c = document.createElement('canvas');
+        c.width = img.width;
+        c.height = img.height;
+        const tctx = c.getContext('2d');
+        tctx.drawImage(img, 0, 0);
+        try {
+          const data = tctx.getImageData(0, 0, c.width, c.height);
+          const px = data.data;
+          for (let i = 0; i < px.length; i += 4) {
+            if (px[i] < 18 && px[i + 1] < 18 && px[i + 2] < 18) px[i + 3] = 0;
+          }
+          tctx.putImageData(data, 0, 0);
+          resolve(c);
+        } catch {
+          resolve(img);
+        }
+      };
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+
+  function drawHolly(ctx, cx, cy, scale = 1, angle = 0) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(angle);
+    ctx.scale(scale, scale);
+    [-0.55, 0.55].forEach(a => {
+      ctx.save();
+      ctx.rotate(a);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(-18, -22, 0, -44);
+      ctx.quadraticCurveTo(18, -22, 0, 0);
+      ctx.fillStyle = '#2e7d47';
+      ctx.fill();
+      ctx.restore();
+    });
+    [[0, -3], [-8, 5], [8, 5]].forEach(([bx, by]) => {
+      ctx.beginPath();
+      ctx.arc(bx, by, 7, 0, Math.PI * 2);
+      ctx.fillStyle = '#d62828';
+      ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  async function buildStripHD() {
+    const photoW = 1080;
+    const photoH = 810;
+    const pad = 96;
+    const topH = 165;
+    const gap = 44;
+    const footerH = 260;
+
+    stripCanvas.width = photoW + pad * 2;
+    stripCanvas.height = topH + photoH * 4 + gap * 3 + footerH;
+    const ctx = stripCanvas.getContext('2d');
+
+    const isNavy = currentTheme === 'navy';
+    ctx.fillStyle = isNavy ? '#132743' : '#14452f';
+    ctx.fillRect(0, 0, stripCanvas.width, stripCanvas.height);
+
+    ctx.strokeStyle = '#e6c26e';
+    ctx.lineWidth = 8;
+    ctx.strokeRect(26, 26, stripCanvas.width - 52, stripCanvas.height - 52);
+
+    drawHolly(ctx, 90, 90, 1.35, -2.3);
+    drawHolly(ctx, stripCanvas.width - 90, 90, 1.35, 2.3);
+    drawHolly(ctx, 90, stripCanvas.height - 90, 1.35, -0.8);
+    drawHolly(ctx, stripCanvas.width - 90, stripCanvas.height - 90, 1.35, 0.8);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#fceabb';
+    ctx.font = 'bold 52px Georgia, serif';
+    ctx.fillText('Merry Christmas & Happy New Year', stripCanvas.width / 2, 108);
+
+    for (let i = 0; i < 4; i++) {
+      const img = await new Promise(resolve => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.src = photos[i];
+      });
+      const y = topH + i * (photoH + gap);
+      ctx.fillStyle = '#e6c26e';
+      ctx.fillRect(pad - 8, y - 8, photoW + 16, photoH + 16);
+      ctx.drawImage(img, pad, y, photoW, photoH);
+    }
+
+    const [sFire, sPurple, sGray, sGreen, sPink] = await Promise.all([
+      loadStickerNoBlack(STICKER_FILES.fireworks, false),
+      loadStickerNoBlack(STICKER_FILES.giftPurple, true),
+      loadStickerNoBlack(STICKER_FILES.giftGray, true),
+      loadStickerNoBlack(STICKER_FILES.giftGreen, true),
+      loadStickerNoBlack(STICKER_FILES.giftPink, true)
+    ]);
+
+    if (sGray) ctx.drawImage(sGray, 24, 24, 110, 110);
+    if (sFire) ctx.drawImage(sFire, stripCanvas.width - 134, 24, 110, 110);
+    if (sPurple) ctx.drawImage(sPurple, 24, stripCanvas.height - 190, 120, 120);
+    if (sGreen) ctx.drawImage(sGreen, stripCanvas.width - 144, stripCanvas.height - 190, 120, 120);
+    if (sPink) ctx.drawImage(sPink, stripCanvas.width / 2 - 60, stripCanvas.height - 245, 120, 120);
+
+    ctx.fillStyle = '#fceabb';
+    ctx.font = 'bold 42px Georgia, serif';
+    ctx.fillText('Holiday Edition • 2026', stripCanvas.width / 2, stripCanvas.height - 102);
+
+    downloadBtn.disabled = false;
+  }
+
+  function downloadStrip() {
+    const a = document.createElement('a');
+    a.download = `Merry-Christmas-4Foto-HD-${Date.now()}.png`;
+    a.href = stripCanvas.toDataURL('image/png');
+    a.click();
+  }
+
+  function resetAll() {
+    stopStreamOnly();
+    photos = [null, null, null, null];
+    slotFilters = ['normal', 'normal', 'normal', 'normal'];
+    targetSlot = 0;
+    frozenPreview.style.display = 'none';
+    statusText.style.display = 'flex';
+    statusText.textContent = 'Klik 📷 Buka Kamera untuk mulai atau gunakan Upload 1–4 Foto.';
+    downloadBtn.disabled = true;
+    applyFilterUI('normal');
+    renderSlotsUI();
+    updateCaptureButtonLabel();
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopStreamOnly();
+  });
+
+  checkContextBanner();
+  renderSlotsUI();
+  updateCaptureButtonLabel();
+</script>
+</body>
+</html>
