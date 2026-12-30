@@ -12,6 +12,7 @@
       --navy-dark: #132743;
       --border-soft: #d6d1c4;
       --gold: #d4ae5a;
+      --crimson: #b91c1c;
     }
 
     * { box-sizing: border-box; }
@@ -37,13 +38,13 @@
     }
 
     h1 {
-      font-size: 22px;
+      font-size: 21px;
       color: var(--green-dark);
-      margin: 0 0 6px 0;
+      margin: 0 0 5px 0;
     }
 
     p.subtitle {
-      font-size: 13px;
+      font-size: 12.5px;
       color: #4b5563;
       margin: 0 0 12px 0;
       line-height: 1.4;
@@ -54,15 +55,15 @@
       background: #fef3c7;
       border: 1px solid #f59e0b;
       color: #92400e;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
       font-size: 12px;
       margin-bottom: 12px;
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
     .section-label {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       color: #6b7280;
@@ -71,14 +72,23 @@
     }
 
     .btn-row {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 7px;
       margin-bottom: 8px;
     }
 
+    .filter-row {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 6px;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+
     button, .file-label {
-      padding: 8px 14px;
+      padding: 9px 12px;
       border-radius: 999px;
       border: 1.5px solid var(--green-dark);
       background: #ffffff;
@@ -90,13 +100,18 @@
       transition: all 0.18s ease;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 5px;
+      white-space: nowrap;
     }
+
+    .filter-row button { flex: 0 0 auto; padding: 7px 13px; }
 
     button.active-green { background: var(--green-dark); color: #ffffff; }
     button.active-navy { background: var(--navy-dark); border-color: var(--navy-dark); color: #ffffff; }
-    button.active-filter { background: #b91c1c; border-color: #b91c1c; color: #ffffff; }
-    button.primary-action { background: var(--green-dark); color: #ffffff; }
+    button.active-filter { background: var(--crimson); border-color: var(--crimson); color: #ffffff; }
+    button.primary-action { background: var(--green-dark); color: #ffffff; grid-column: 1 / -1; }
+    button.retake-action { background: #fff7ed; border-color: #d97706; color: #b45309; }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .camera-wrapper {
@@ -106,7 +121,7 @@
       background: #14221b;
       border-radius: 16px;
       overflow: hidden;
-      margin: 10px 0;
+      margin: 8px 0;
       border: 2px solid var(--gold);
       box-shadow: 0 6px 18px rgba(0,0,0,0.12);
     }
@@ -175,49 +190,44 @@
       transition: opacity 0.22s ease;
     }
 
-    .slots-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      margin-bottom: 14px;
-    }
-
-    .slot-card {
-      position: relative;
-      aspect-ratio: 4 / 3;
-      background: #efece4;
-      border-radius: 12px;
-      overflow: hidden;
+    /* Baris ringkas di bawah kamera (bukan grid slot besar) */
+    .quick-bar {
       display: flex;
       align-items: center;
-      justify-content: center;
-      border: 2px solid var(--border-soft);
+      justify-content: space-between;
+      gap: 6px;
+      margin: 8px 0 12px;
+      background: #faf7f0;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 8px;
     }
 
-    .slot-card.target { border-color: #b91c1c; }
-
-    .slot-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .photo-dots {
+      display: flex;
+      gap: 5px;
+      flex: 1;
     }
 
-    .slot-placeholder {
-      font-size: 11.5px;
-      color: #6b7280;
-      font-weight: 600;
-      text-align: center;
-      padding: 6px;
+    .dot-btn {
+      flex: 1;
+      padding: 6px 4px;
+      border-radius: 9px;
+      font-size: 11px;
+      border-color: #cbd5e1;
+      color: #334155;
     }
 
-    .retake-btn {
-      position: absolute;
-      bottom: 7px;
-      right: 7px;
-      padding: 4px 10px;
-      font-size: 10.5px;
-      background: rgba(255, 255, 255, 0.95);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    .dot-btn.done {
+      background: #ecfdf5;
+      border-color: var(--green-dark);
+      color: var(--green-dark);
+    }
+
+    .dot-btn.current {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #ffffff;
     }
 
     .result-section {
@@ -231,20 +241,19 @@
 
     #stripCanvas {
       width: 100%;
-      max-width: 340px;
-      border-radius: 8px;
-      box-shadow: 0 14px 35px rgba(0,0,0,0.25);
+      max-width: 360px;
+      border-radius: 10px;
+      box-shadow: 0 14px 35px rgba(0,0,0,0.22);
     }
 
     #downloadBtn {
-      margin-top: 14px;
+      margin-top: 12px;
       width: 100%;
-      justify-content: center;
       padding: 13px;
       font-size: 14px;
-      background: #b91c1c;
-      border-color: #b91c1c;
-      color: white;
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #ffffff;
     }
   </style>
 </head>
@@ -252,7 +261,7 @@
 
 <div class="container">
   <h1>Merry Christmas &amp; Happy New Year</h1>
-  <p class="subtitle">Hitung mundur 3-2-1 per slot. Filter bisa beda tiap foto, dan ulang 1 foto tidak menghapus foto lainnya.</p>
+  <p class="subtitle">4 foto otomatis menyatu ke bingkai. Kalau ada foto kurang bagus, tekan <b>Ulangi</b> dekat kamera tanpa menghapus foto lainnya.</p>
 
   <div id="browserWarning" class="warning-banner"></div>
 
@@ -262,25 +271,13 @@
     <button id="btnThemeNavy" onclick="setTheme('navy')">🌌 Bingkai Biru Navy</button>
   </div>
 
-  <div class="section-label">2. Filter Foto (Mix Per Slot)</div>
-  <div class="btn-row" id="filterButtons">
+  <div class="section-label">2. Filter Foto (Bisa Mix Tiap Foto)</div>
+  <div class="filter-row" id="filterButtons">
     <button class="active-filter" onclick="setFilter('normal', this)">Normal</button>
     <button onclick="setFilter('polaroid', this)">Polaroid</button>
     <button onclick="setFilter('warm', this)">Warm IG</button>
     <button onclick="setFilter('digicam', this)">Digicam Blue</button>
     <button onclick="setFilter('bw', this)">Hitam Putih</button>
-  </div>
-
-  <div class="section-label">3. Kamera &amp; Aksi</div>
-  <div class="btn-row">
-    <button onclick="startCamera()">📷 Buka Kamera</button>
-    <button onclick="switchCamera()">🔄 Depan/Belakang</button>
-    <button id="mainCaptureBtn" class="primary-action" onclick="handleMainAction()">⏱️ Mulai 3-2-1</button>
-    <label class="file-label">
-      📁 Upload 1–4 Foto
-      <input type="file" id="uploadInput" accept="image/*" multiple hidden onchange="handleUpload(event)">
-    </label>
-    <button onclick="resetAll()">↺ Reset</button>
   </div>
 
   <div class="camera-wrapper">
@@ -292,7 +289,21 @@
     <div id="flashEffect"></div>
   </div>
 
-  <div class="slots-grid" id="slotsGrid"></div>
+  <div class="quick-bar">
+    <div class="photo-dots" id="photoDots"></div>
+    <button id="retakeBtn" class="retake-action" onclick="retakeSelected()" disabled>↺ Ulangi</button>
+  </div>
+
+  <div class="btn-row">
+    <button id="mainCaptureBtn" class="primary-action" onclick="handleMainAction()">⏱️ Mulai Foto #1 (3-2-1)</button>
+    <button onclick="startCamera()">📷 Buka Kamera</button>
+    <button onclick="switchCamera()">🔄 Depan/Belakang</button>
+    <label class="file-label">
+      📁 Upload 1–4 Foto
+      <input type="file" id="uploadInput" accept="image/*" multiple hidden onchange="handleUpload(event)">
+    </label>
+    <button onclick="clearPhotosOnly()">Mulai Baru</button>
+  </div>
 
   <div class="result-section">
     <canvas id="stripCanvas"></canvas>
@@ -309,8 +320,9 @@
   const countdownOverlay = document.getElementById('countdownOverlay');
   const flashEffect = document.getElementById('flashEffect');
   const mainCaptureBtn = document.getElementById('mainCaptureBtn');
+  const retakeBtn = document.getElementById('retakeBtn');
+  const photoDots = document.getElementById('photoDots');
   const stripCanvas = document.getElementById('stripCanvas');
-  const slotsGrid = document.getElementById('slotsGrid');
   const statusText = document.getElementById('cameraStatusText');
   const downloadBtn = document.getElementById('downloadBtn');
   const snapCanvas = document.getElementById('snapCanvas');
@@ -321,6 +333,7 @@
   let currentTheme = 'green';
   let currentFilter = 'normal';
   let targetSlot = 0;
+  let lastCapturedSlot = null;
   let isCountingDown = false;
   let photos = [null, null, null, null];
   let slotFilters = ['normal', 'normal', 'normal', 'normal'];
@@ -334,11 +347,11 @@
   };
 
   const FILTERS = {
-    normal:   { label: 'Normal', css: 'none', overlay: 'transparent', vignette: false },
-    polaroid: { label: 'Polaroid', css: 'contrast(1.08) brightness(1.05) saturate(0.85) sepia(0.22)', overlay: 'rgba(255, 240, 210, 0.16)', vignette: true },
-    warm:     { label: 'Warm IG', css: 'contrast(1.12) brightness(1.06) saturate(1.25) sepia(0.18) hue-rotate(-8deg)', overlay: 'rgba(255, 160, 80, 0.14)', vignette: false },
-    digicam:  { label: 'Digicam Blue', css: 'contrast(1.22) brightness(1.05) saturate(1.1) hue-rotate(8deg)', overlay: 'rgba(30, 100, 255, 0.14)', vignette: true },
-    bw:       { label: 'B&W', css: 'grayscale(1) contrast(1.45) brightness(1.02)', overlay: 'transparent', vignette: true }
+    normal:   { css: 'none', overlay: 'transparent', vignette: false },
+    polaroid: { css: 'contrast(1.08) brightness(1.05) saturate(0.85) sepia(0.22)', overlay: 'rgba(255, 240, 210, 0.16)', vignette: true },
+    warm:     { css: 'contrast(1.12) brightness(1.06) saturate(1.25) sepia(0.18) hue-rotate(-8deg)', overlay: 'rgba(255, 160, 80, 0.14)', vignette: false },
+    digicam:  { css: 'contrast(1.22) brightness(1.05) saturate(1.1) hue-rotate(8deg)', overlay: 'rgba(30, 100, 255, 0.14)', vignette: true },
+    bw:       { css: 'grayscale(1) contrast(1.45) brightness(1.02)', overlay: 'transparent', vignette: true }
   };
 
   function checkContextBanner() {
@@ -367,53 +380,54 @@
   function setFilter(name, btn) {
     slotFilters[targetSlot] = name;
     applyFilterUI(name);
-    if (photos[targetSlot]) renderSlotsUI();
   }
 
   function setTheme(theme) {
     currentTheme = theme;
     document.getElementById('btnThemeGreen').classList.toggle('active-green', theme === 'green');
     document.getElementById('btnThemeNavy').classList.toggle('active-navy', theme === 'navy');
-    if (photos.every(Boolean)) buildStripHD();
+    if (photos.some(Boolean)) buildStripHD();
   }
 
-  function renderSlotsUI() {
-    slotsGrid.innerHTML = '';
+  function renderDotsUI() {
+    photoDots.innerHTML = '';
     for (let i = 0; i < 4; i++) {
-      const card = document.createElement('div');
-      card.className = 'slot-card' + (i === targetSlot ? ' target' : '');
-
-      if (photos[i]) {
-        const img = document.createElement('img');
-        img.src = photos[i];
-        card.appendChild(img);
-      } else {
-        const span = document.createElement('span');
-        span.className = 'slot-placeholder';
-        span.textContent = `Slot #${i + 1} (${FILTERS[slotFilters[i]].label})`;
-        card.appendChild(span);
-      }
-
       const btn = document.createElement('button');
-      btn.className = 'retake-btn';
-      btn.textContent = photos[i] ? `Ulang #${i + 1}` : `Pilih #${i + 1}`;
+      btn.className = 'dot-btn' + (photos[i] ? ' done' : '') + (i === targetSlot ? ' current' : '');
+      btn.textContent = photos[i] ? `✓ #${i + 1}` : `#${i + 1}`;
       btn.onclick = () => {
         targetSlot = i;
         frozenPreview.style.display = 'none';
         applyFilterUI(slotFilters[i]);
-        renderSlotsUI();
-        updateCaptureButtonLabel();
+        renderDotsUI();
+        updateActionButtons();
       };
-      card.appendChild(btn);
-      slotsGrid.appendChild(card);
+      photoDots.appendChild(btn);
     }
   }
 
-  function updateCaptureButtonLabel() {
+  function updateActionButtons() {
     const filled = photos.filter(Boolean).length;
     mainCaptureBtn.textContent = filled === 4
-      ? `Ulang Slot #${targetSlot + 1} (3-2-1)`
-      : `Mulai Slot #${targetSlot + 1} (3-2-1)`;
+      ? `⏱️ Ulangi Foto #${targetSlot + 1} (3-2-1)`
+      : `⏱️ Mulai Foto #${targetSlot + 1} (3-2-1) • ${filled}/4`;
+
+    const retakeTarget = photos[targetSlot] ? targetSlot : lastCapturedSlot;
+    retakeBtn.disabled = retakeTarget === null || retakeTarget === undefined || !photos[retakeTarget];
+    retakeBtn.textContent = retakeBtn.disabled
+      ? '↺ Ulangi'
+      : `↺ Ulangi #${retakeTarget + 1}`;
+  }
+
+  async function retakeSelected() {
+    const idx = photos[targetSlot] ? targetSlot : lastCapturedSlot;
+    if (idx === null || idx === undefined) return;
+    targetSlot = idx;
+    frozenPreview.style.display = 'none';
+    applyFilterUI(slotFilters[idx]);
+    renderDotsUI();
+    updateActionButtons();
+    await handleMainAction();
   }
 
   function stopStreamOnly() {
@@ -465,33 +479,47 @@
   }
 
   function renderFilteredCanvas(source, filterName, mirror) {
-    const w = 1280;
-    const h = 960;
-    snapCanvas.width = w;
-    snapCanvas.height = h;
+    const targetW = 1280;
+    const targetH = 960;
+    snapCanvas.width = targetW;
+    snapCanvas.height = targetH;
     const ctx = snapCanvas.getContext('2d');
     const cfg = FILTERS[filterName] || FILTERS.normal;
 
+    const srcW = source.videoWidth || source.naturalWidth || source.width;
+    const srcH = source.videoHeight || source.naturalHeight || source.height;
+    const srcRatio = srcW / srcH;
+    const targetRatio = targetW / targetH;
+
+    let sx = 0, sy = 0, sw = srcW, sh = srcH;
+    if (srcRatio > targetRatio) {
+      sw = srcH * targetRatio;
+      sx = (srcW - sw) / 2;
+    } else {
+      sh = srcW / targetRatio;
+      sy = (srcH - sh) / 2;
+    }
+
     ctx.save();
     if (mirror) {
-      ctx.translate(w, 0);
+      ctx.translate(targetW, 0);
       ctx.scale(-1, 1);
     }
     ctx.filter = cfg.css;
-    ctx.drawImage(source, 0, 0, w, h);
+    ctx.drawImage(source, sx, sy, sw, sh, 0, 0, targetW, targetH);
     ctx.restore();
 
     if (cfg.overlay !== 'transparent') {
       ctx.fillStyle = cfg.overlay;
-      ctx.fillRect(0, 0, w, h);
+      ctx.fillRect(0, 0, targetW, targetH);
     }
 
     if (cfg.vignette) {
-      const g = ctx.createRadialGradient(w / 2, h / 2, w * 0.28, w / 2, h / 2, w * 0.75);
+      const g = ctx.createRadialGradient(targetW / 2, targetH / 2, targetW * 0.28, targetW / 2, targetH / 2, targetW * 0.75);
       g.addColorStop(0, 'rgba(0,0,0,0)');
       g.addColorStop(1, 'rgba(0,0,0,0.42)');
       ctx.fillStyle = g;
-      ctx.fillRect(0, 0, w, h);
+      ctx.fillRect(0, 0, targetW, targetH);
     }
 
     if (filterName === 'digicam') {
@@ -499,7 +527,7 @@
       const stamp = `'${String(now.getFullYear()).slice(-2)} ${String(now.getMonth() + 1).padStart(2, '0')} ${String(now.getDate()).padStart(2, '0')}`;
       ctx.font = 'bold 42px monospace';
       ctx.fillStyle = '#ff8c00';
-      ctx.fillText(stamp, w - 290, h - 44);
+      ctx.fillText(stamp, targetW - 290, targetH - 44);
     }
 
     return snapCanvas.toDataURL('image/png');
@@ -514,6 +542,7 @@
 
     isCountingDown = true;
     mainCaptureBtn.disabled = true;
+    retakeBtn.disabled = true;
     frozenPreview.style.display = 'none';
     let count = 3;
     countdownOverlay.style.display = 'flex';
@@ -529,20 +558,23 @@
         flashEffect.style.opacity = '0.9';
         setTimeout(() => { flashEffect.style.opacity = '0'; }, 180);
 
-        const chosenFilter = slotFilters[targetSlot] || currentFilter;
+        const slotJustShot = targetSlot;
+        const chosenFilter = slotFilters[slotJustShot] || currentFilter;
         const dataUrl = renderFilteredCanvas(video, chosenFilter, facingMode === 'user');
-        photos[targetSlot] = dataUrl;
+        photos[slotJustShot] = dataUrl;
+        lastCapturedSlot = slotJustShot;
 
         frozenPreview.src = dataUrl;
         frozenPreview.style.display = 'block';
+        setTimeout(() => { frozenPreview.style.display = 'none'; }, 750);
 
         const nextEmpty = photos.indexOf(null);
         if (nextEmpty !== -1) targetSlot = nextEmpty;
 
         applyFilterUI(slotFilters[targetSlot]);
-        renderSlotsUI();
-        updateCaptureButtonLabel();
-        if (photos.every(Boolean)) buildStripHD();
+        renderDotsUI();
+        updateActionButtons();
+        if (photos.some(Boolean)) buildStripHD();
 
         isCountingDown = false;
         mainCaptureBtn.disabled = false;
@@ -564,14 +596,15 @@
           const slot = photos[cursor] === null ? cursor : photos.findIndex(p => p === null);
           const idx = slot !== -1 ? slot : cursor;
           photos[idx] = renderFilteredCanvas(img, slotFilters[idx] || 'normal', false);
+          lastCapturedSlot = idx;
           cursor = (cursor + 1) % 4;
           done += 1;
           if (done === files.length) {
             const nextEmpty = photos.indexOf(null);
             if (nextEmpty !== -1) targetSlot = nextEmpty;
-            renderSlotsUI();
-            updateCaptureButtonLabel();
-            if (photos.every(Boolean)) buildStripHD();
+            renderDotsUI();
+            updateActionButtons();
+            if (photos.some(Boolean)) buildStripHD();
           }
         };
         img.src = reader.result;
@@ -664,14 +697,15 @@
     ctx.fillText('Merry Christmas & Happy New Year', stripCanvas.width / 2, 108);
 
     for (let i = 0; i < 4; i++) {
+      const y = topH + i * (photoH + gap);
+      ctx.fillStyle = 'rgba(230, 194, 110, 0.35)';
+      ctx.fillRect(pad - 8, y - 8, photoW + 16, photoH + 16);
+      if (!photos[i]) continue;
       const img = await new Promise(resolve => {
         const im = new Image();
         im.onload = () => resolve(im);
         im.src = photos[i];
       });
-      const y = topH + i * (photoH + gap);
-      ctx.fillStyle = '#e6c26e';
-      ctx.fillRect(pad - 8, y - 8, photoW + 16, photoH + 16);
       ctx.drawImage(img, pad, y, photoW, photoH);
     }
 
@@ -703,18 +737,18 @@
     a.click();
   }
 
-  function resetAll() {
-    stopStreamOnly();
+  function clearPhotosOnly() {
     photos = [null, null, null, null];
     slotFilters = ['normal', 'normal', 'normal', 'normal'];
     targetSlot = 0;
+    lastCapturedSlot = null;
     frozenPreview.style.display = 'none';
-    statusText.style.display = 'flex';
-    statusText.textContent = 'Klik 📷 Buka Kamera untuk mulai atau gunakan Upload 1–4 Foto.';
     downloadBtn.disabled = true;
     applyFilterUI('normal');
-    renderSlotsUI();
-    updateCaptureButtonLabel();
+    renderDotsUI();
+    updateActionButtons();
+    const ctx = stripCanvas.getContext('2d');
+    ctx.clearRect(0, 0, stripCanvas.width, stripCanvas.height);
   }
 
   document.addEventListener('visibilitychange', () => {
@@ -722,8 +756,8 @@
   });
 
   checkContextBanner();
-  renderSlotsUI();
-  updateCaptureButtonLabel();
+  renderDotsUI();
+  updateActionButtons();
 </script>
 </body>
 </html>
